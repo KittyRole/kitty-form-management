@@ -175,3 +175,8 @@ app.*.symbols
 /seed/
 /project.md
 *.kfm
+
+# Windows launcher build inputs/outputs
+/packaging/windows/launcher/app.zip
+/packaging/windows/launcher/bin/
+/packaging/windows/launcher/obj/

@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Single-file Windows launcher. The Flutter release folder is embedded as
+    app.zip; on first run it is unpacked to
+    %LOCALAPPDATA%\KittyFormManagement\runtime\<hash>\ and started from there.
+    Built by .github/workflows/release.yml with native AOT (no .NET needed on
+    the user's PC).
+  -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <!-- Override with -p:LauncherTfm=net6.0 to test on an older SDK. -->
+    <LauncherTfm Condition="'$(LauncherTfm)' == ''">net8.0</LauncherTfm>
+    <TargetFramework>$(LauncherTfm)</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>KittyFormManagement</AssemblyName>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <ApplicationIcon Condition="Exists('..\..\..\windows\runner\resources\app_icon.ico')">..\..\..\windows\runner\resources\app_icon.ico</ApplicationIcon>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(LauncherTfm)' == 'net8.0'">
+    <PublishAot>true</PublishAot>
+    <OptimizationPreference>Size</OptimizationPreference>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="app.zip" LogicalName="app.zip" />
+  </ItemGroup>
+</Project>

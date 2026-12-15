@@ -38,7 +38,7 @@ jobs:
           sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev liblzma-dev libfuse2 file
       - name: Version
         id: v
-        run: echo "version=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
+        run: if [[ "$GITHUB_REF" == refs/tags/v* ]]; then v="${GITHUB_REF_NAME#v}"; else v="0.0.0"; fi; echo "version=$v" >> "$GITHUB_OUTPUT"
       - run: flutter build linux --release --obfuscate --split-debug-info=build/symbols/linux --build-name "${{ steps.v.outputs.version }}" --build-number "${{ github.run_number }}"
       - name: Package AppImage
         run: |
@@ -68,7 +68,7 @@ jobs:
       - name: Version
         id: v
         shell: bash
-        run: echo "version=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
+        run: if [[ "$GITHUB_REF" == refs/tags/v* ]]; then v="${GITHUB_REF_NAME#v}"; else v="0.0.0"; fi; echo "version=$v" >> "$GITHUB_OUTPUT"
       - run: flutter build windows --release --obfuscate --split-debug-info=build/symbols/windows --build-name "${{ steps.v.outputs.version }}" --build-number "${{ github.run_number }}"
       - name: Build installer (.exe) and portable zip
         shell: pwsh
@@ -79,22 +79,18 @@ jobs:
           New-Item -ItemType Directory -Force dist | Out-Null
           & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "/DAppVersion=$ver" "/DSourceDir=$src" "/DOutputDir=$PWD\dist" packaging\windows\installer.iss
           Compress-Archive -Path "$src\*" -DestinationPath "dist\kitty-form-management-$ver-windows-x64-portable.zip"
-      - name: Pack single portable .exe (DLLs + data embedded)
+      - uses: actions/setup-dotnet@v4
+        with: { dotnet-version: "8.0.x" }
+      - name: Build single portable .exe (own launcher, app embedded)
         id: pack
         continue-on-error: true # installer + zip are still released if this fails
         shell: pwsh
         run: |
-          # The Chocolatey package's checksum is stale (vendor replaced the
-          # file), so download from the vendor and verify a pinned SHA-256.
-          # If the vendor publishes a new build, update EVB_SHA256.
-          $EVB_SHA256 = 'AB743F5E3DD927A288E126BBB053D367F270592E89378C9A06B7F3B15FA1EE35'
-          Invoke-WebRequest 'https://enigmaprotector.com/assets/files/enigmavb.exe' -OutFile "$env:RUNNER_TEMP\enigmavb.exe"
-          $hash = (Get-FileHash "$env:RUNNER_TEMP\enigmavb.exe" -Algorithm SHA256).Hash
-          if ($hash -ne $EVB_SHA256) { throw "Enigma Virtual Box installer hash mismatch: $hash" }
-          Start-Process "$env:RUNNER_TEMP\enigmavb.exe" -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART','/SP-' -Wait
           $ver = "${{ steps.v.outputs.version }}"
-          $out = "dist\kitty-form-management-$ver-windows-x64.exe"
-          ./packaging/windows/pack_single_exe.ps1 -SourceDir build\windows\x64\runner\Release -Output $out
+          $src = "$PWD\build\windows\x64\runner\Release"
+          Compress-Archive -Path "$src\*" -DestinationPath packaging\windows\launcher\app.zip -Force
+          dotnet publish packaging\windows\launcher -c Release -r win-x64 -o "$env:RUNNER_TEMP\launcher"
+          Copy-Item "$env:RUNNER_TEMP\launcher\KittyFormManagement.exe" "dist\kitty-form-management-$ver-windows-x64.exe"
       - name: Smoke test single exe (must start and stay up)
         if: steps.pack.outcome == 'success'
         continue-on-error: true
@@ -126,7 +122,7 @@ jobs:
         with: { flutter-version: "${{ env.FLUTTER_VERSION }}", channel: stable, cache: true }
       - name: Version
         id: v
-        run: echo "version=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
+        run: if [[ "$GITHUB_REF" == refs/tags/v* ]]; then v="${GITHUB_REF_NAME#v}"; else v="0.0.0"; fi; echo "version=$v" >> "$GITHUB_OUTPUT"
       - name: Set up release signing (optional)
         # Add repo secrets ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD,
         # ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD to sign with your own key.
