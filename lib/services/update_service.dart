@@ -74,7 +74,7 @@ class UpdateService {
     final suffix = switch (platform) {
       'android' => '-android-arm64-v8a.apk',
       'windows' => '-windows-x64-setup.exe',
-      'linux' => '.AppImage',
+      'linux' => '-linux-x64.tar.gz',
       _ => null,
     };
     String? url;

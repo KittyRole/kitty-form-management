@@ -21,7 +21,7 @@ flutter run -d linux   # or windows / macos / android
 
 ## 發佈
 
-推送 `v*` 標籤即由 GitHub Actions 建置並發佈 `.AppImage`、Windows 單一 `.exe` / 安裝檔、各 CPU 架構的 `.apk`：
+推送 `v*` 標籤即由 GitHub Actions 建置並發佈 Linux `.deb` / `.tar.gz`、Windows 單一 `.exe` / 安裝檔、各 CPU 架構的 `.apk`：
 
 ```sh
 git tag v0.1.0 && git push origin v0.1.0

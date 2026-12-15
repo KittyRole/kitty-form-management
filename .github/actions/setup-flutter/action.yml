@@ -1,0 +1,19 @@
+name: Setup Flutter (official repository)
+description: Clone the given Flutter release tag from github.com/flutter/flutter and add it to PATH.
+inputs:
+  version:
+    description: Flutter release tag, e.g. 3.44.9
+    required: true
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: |
+        set -e
+        dir="$RUNNER_TEMP/flutter"
+        git clone --depth 1 --branch "${{ inputs.version }}" https://github.com/flutter/flutter.git "$dir"
+        echo "$dir/bin" >> "$GITHUB_PATH"
+    - shell: bash
+      run: |
+        flutter config --no-analytics
+        flutter --version

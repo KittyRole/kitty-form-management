@@ -22,7 +22,8 @@ void main() {
         'kfm-0.2.0-android-armeabi-v7a.apk',
         'kfm-0.2.0-windows-x64-setup.exe',
         'kfm-0.2.0-windows-x64.exe',
-        'kfm-0.2.0-x86_64.AppImage',
+        'kfm-0.2.0-linux-x64.tar.gz',
+        'kfm_0.2.0_amd64.deb',
       ])
         {'name': n, 'browser_download_url': 'https://dl.test/$n'},
     ],
@@ -33,7 +34,7 @@ void main() {
         UpdateService.parseRelease(release, '0.1.0', p)?.downloadUrl;
     expect(url('android'), endsWith('arm64-v8a.apk'));
     expect(url('windows'), endsWith('-setup.exe'));
-    expect(url('linux'), endsWith('.AppImage'));
+    expect(url('linux'), endsWith('-linux-x64.tar.gz'));
     expect(url('macos'), isNull); // falls back to the release page
     expect(
       UpdateService.parseRelease(release, '0.1.0', 'macos')!.pageUrl,
