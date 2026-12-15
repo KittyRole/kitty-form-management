@@ -156,8 +156,10 @@ jobs:
     if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
     steps:
+      # Only the app packages; debug symbols stay as private run artifacts.
       - uses: actions/download-artifact@v8
-        with: { path: dist, merge-multiple: true }
+        with: { path: dist, merge-multiple: true, pattern: "{linux,windows,android}" }
+      - run: rm -f dist/*.symbols && ls -la dist
       - uses: softprops/action-gh-release@v2
         with:
           files: dist/*
