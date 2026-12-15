@@ -1,0 +1,300 @@
+{
+  "@@locale": "zh",
+  "required": "必填",
+  "cancel": "取消",
+  "ok": "確定",
+  "invalidExportFile": "不是有效的匯出檔",
+  "templateName": "範本名稱",
+  "delete": "刪除",
+  "close": "關閉",
+  "rename": "重新命名",
+  "changeMasterPassword": "變更主密碼",
+  "templateNotFound": "範本不存在",
+  "confirmDeleteRecord": "確定刪除這筆紀錄？",
+  "addField": "新增欄位",
+  "discardChanges": "放棄變更",
+  "fillForm": "填寫表單",
+  "exportTemplateOnly": "匯出範本（不含紀錄）",
+  "deleteRecord": "刪除紀錄",
+  "passwordsMismatch": "兩次輸入的密碼不一致",
+  "save": "儲存",
+  "previewHint": "點選一列以預覽\n雙擊開啟編輯",
+  "showPii": "顯示個資",
+  "showingCount": "顯示 {shown} / {total} 筆",
+  "@showingCount": {
+    "placeholders": {
+      "shown": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "showIdInFormHint": "預設隱藏；ID 仍會自動產生並顯示於表格中",
+  "encryptedExportHint": "需設定密碼，建議使用",
+  "searchHint": "關鍵字搜尋（所有欄位）  Ctrl+F",
+  "autoLock": "閒置自動上鎖",
+  "typeLongText": "長文字 Text",
+  "pickImportFile": "選擇匯出檔（.kfm 加密 或 .json 未加密）",
+  "maskPii": "遮罩個資",
+  "dateTo": "迄",
+  "enterFilePassword": "輸入匯出檔密碼",
+  "unlockTitle": "輸入主密碼解鎖",
+  "autoDetectPiiHint": "身分證字號、手機、電話、Email、生日等（文字欄位）",
+  "followSystem": "跟隨系統",
+  "dateFrom": "起",
+  "changeFieldType": "變更欄位類型",
+  "change": "變更",
+  "enterFieldName": "請輸入欄位名稱",
+  "enterPassword": "請輸入密碼",
+  "addAtLeastOneOption": "請至少新增一個選項",
+  "saveBeforeExport": "請先儲存範本再匯出",
+  "setExportPassword": "設定匯出密碼",
+  "setMasterPassword": "設定主密碼",
+  "settings": "設定",
+  "unlock": "解鎖",
+  "overwrite": "覆蓋",
+  "duplicateTemplate": "複製範本（不含紀錄）",
+  "manageForms": "表單管理",
+  "viewForms": "表單查看",
+  "formLayout": "表單排版",
+  "layoutJoinPrev": "與上一欄同一列",
+  "typeId": "自動編號 ID",
+  "layoutAuto": "自動（短欄位兩兩並排）",
+  "idLocked": "自動產生 ID，無法刪除",
+  "autoDetectPii": "自動偵測個資並以 * 遮罩",
+  "editTemplate": "編輯表單範本",
+  "editRecord": "編輯紀錄",
+  "editTemplateFields": "編輯範本欄位",
+  "editField": "編輯欄位",
+  "edit": "編輯",
+  "recordPreview": "紀錄預覽",
+  "templateExists": "範本已存在",
+  "templateSaved": "範本已儲存",
+  "templateUnsaved": "範本尚未儲存，確定離開？",
+  "confirmDeleteField": "確定刪除欄位「{label}」？已存在紀錄中的此欄資料將在儲存後無法顯示。",
+  "@confirmDeleteField": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "confirmDeleteTemplate": "確定刪除「{name}」及其 {count} 筆紀錄？此動作無法復原。",
+  "@confirmDeleteTemplate": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "currentPasswordWrong": "目前密碼錯誤",
+  "currentPassword": "目前密碼",
+  "errorOccurred": "發生錯誤：{error}",
+  "@errorOccurred": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "skip": "略過",
+  "layoutFull": "獨立整列",
+  "clearFilters": "清除所有條件",
+  "light": "淺色",
+  "dark": "深色",
+  "nothingToExport": "沒有可匯出的範本",
+  "rocDateHint": "民國 年/月/日，例 113/5/12",
+  "changeTypeWarning": "此範本已有紀錄，變更類型可能使既有資料無法正確顯示，確定變更？",
+  "plainImportWarning": "此檔案未加密，內容（含個資）可能已被他人讀取或修改。\n請確認檔案來源可信，確定匯入？",
+  "duplicateFieldName": "欄位名稱重複",
+  "fieldName": "欄位名稱",
+  "filter": "條件",
+  "invalidFormat": "格式錯誤",
+  "plainFile": "未加密檔案",
+  "plainExportOption": "未加密匯出（.json）",
+  "plainExport": "未加密匯出",
+  "lastUpdated": "最後更新 {date} {time}",
+  "@lastUpdated": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "typeTime": "時間 Time",
+  "rocDateSetting": "日期以民國年顯示與輸入",
+  "typeDate": "日期 Date",
+  "newPasswordTooShort": "新密碼至少 6 個字元",
+  "newPasswordMismatch": "新密碼不一致",
+  "newPassword": "新密碼",
+  "addOption": "新增選項",
+  "newTemplateTitle": "新增表單範本",
+  "newTemplate": "新增範本",
+  "addFilter": "新增條件",
+  "typeText": "文字 Text",
+  "masterPasswordWarning": "所有本地資料都會以此密碼加密。\n忘記主密碼將無法復原資料！",
+  "create": "建立",
+  "exportedCount": "已匯出 {count} 個範本",
+  "@exportedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importedCount": "已匯入 {count} 個範本",
+  "@importedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "noTemplates": "尚無表單範本\n請到「表單管理」新增，或從右上角選單匯入範本檔",
+  "noRecords": "尚無紀錄",
+  "unsavedLeave": "尚未儲存，確定離開？",
+  "wrongPasswordOrCorrupt": "密碼錯誤或檔案損毀",
+  "passwordTooShort": "密碼至少 6 個字元",
+  "password": "密碼",
+  "typeSet": "多選 Set",
+  "appearance": "外觀（深色 / 淺色模式）",
+  "fillFormShortcut": "填寫表單 (Ctrl+N)",
+  "showIdInForm": "在填寫表單中顯示 ID 欄位",
+  "typeList": "單選 List",
+  "mergeRecords": "合併紀錄",
+  "saveAsNew": "另存新範本",
+  "exportTemplateWithRecords": "匯出範本與紀錄",
+  "plainExportWarning": "匯出的 JSON 檔不受密碼保護，檔案內含未遮罩的個資。\n請妥善保管，確定匯出？",
+  "exportThisTemplate": "匯出此範本",
+  "exportFormat": "匯出格式",
+  "exportPlainFile": "匯出未加密檔",
+  "exportAll": "匯出所有範本",
+  "exportFailed": "匯出失敗：{error}",
+  "@exportFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "exportEncryptedFile": "匯出加密檔",
+  "importFailed": "匯入失敗：{error}",
+  "@importFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "import": "匯入（加密 / 未加密）",
+  "contains": "包含…",
+  "encryptedExportOption": "加密匯出（.kfm）",
+  "allowOther": "加入「其他」選項（可填寫說明）",
+  "deleteTemplate": "刪除範本",
+  "deleteField": "刪除欄位",
+  "switchToLight": "切換為淺色模式",
+  "switchToDark": "切換為深色模式",
+  "repeatNewPassword": "再次輸入新密碼",
+  "repeatPassword": "再次輸入密碼",
+  "repeatMasterPassword": "再次輸入主密碼",
+  "otherDescribe": "其他（請說明）",
+  "allTemplatesFileName": "全部範本",
+  "fieldType": "內容格類型",
+  "idAfterSave": "（儲存後自動產生）",
+  "saveShortcut": "儲存 (Ctrl+S)",
+  "piiFieldOption": "個資欄位（以 * 遮罩顯示）",
+  "piiField": "個資欄位",
+  "pii": "個資",
+  "rocDateSettingHint": "例：113/05/12（資料內部仍以西元儲存）",
+  "plainExportHint": "任何人皆可讀取檔案中的個資",
+  "wrongMasterPassword": "主密碼錯誤",
+  "masterPasswordTooShort": "主密碼至少 6 個字元",
+  "masterPasswordChanged": "主密碼已變更",
+  "masterPassword": "主密碼",
+  "lock": "上鎖",
+  "appTitle": "Kitty 表單管理",
+  "min5": "5 分鐘",
+  "min30": "30 分鐘",
+  "min10": "10 分鐘",
+  "recordsCount": "{count} 筆紀錄",
+  "@recordsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "templateFileName": "{name}_範本",
+  "@templateFileName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "importedName": "{name}（匯入）",
+  "@importedName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "copyName": "{name}（副本）",
+  "@copyName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "fieldsCount": "{count} 欄位",
+  "@fieldsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "fieldsAndRecords": "{fields} 個欄位 · {records} 筆紀錄",
+  "@fieldsAndRecords": {
+    "placeholders": {
+      "fields": {
+        "type": "int"
+      },
+      "records": {
+        "type": "int"
+      }
+    }
+  },
+  "templateExistsPrompt": "「{name}」已存在，要如何處理？",
+  "@templateExistsPrompt": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "other": "其他",
+  "language": "語言",
+  "about": "關於",
+  "appDescription": "本地加密表單管理工具：自訂表單範本、類 Excel 檢視、個資遮罩與加密匯入匯出。",
+  "version": "版本 {version}",
+  "@version": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "templateExported": "已匯出範本（不含紀錄）",
+  "off": "關閉"
+}

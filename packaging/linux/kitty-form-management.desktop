@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kitty 表單管理
+Name[en]=Kitty Form Management
+Comment=本地加密表單管理
+Exec=kitty_form_management
+Icon=kitty-form-management
+Categories=Office;Database;
+Terminal=false
