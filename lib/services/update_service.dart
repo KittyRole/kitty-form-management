@@ -15,7 +15,7 @@ class UpdateInfo {
 class UpdateService {
   /// Where releases are published. Must be readable without login (a public
   /// repository) for the check to work.
-  static const repo = 'CatTimothy/kitty-form-management';
+  static const repo = 'KittyRole/kitty-form-management';
 
   /// Returns the newer release, or null when up to date.
   /// Throws [UpdateCheckException] when the check cannot be completed.
