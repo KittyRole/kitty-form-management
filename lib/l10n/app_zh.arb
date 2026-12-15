@@ -296,5 +296,42 @@
     }
   },
   "templateExported": "已匯出範本（不含紀錄）",
-  "off": "關閉"
+  "off": "關閉",
+  "checkUpdates": "檢查更新",
+  "autoCheckUpdates": "啟動時自動檢查更新",
+  "autoCheckUpdatesHint": "連線至 GitHub 查詢最新版本（不傳送任何資料）",
+  "updateAvailable": "有新版本 v{version}",
+  "@updateAvailable": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "currentVersion": "目前版本 v{version}",
+  "@currentVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "upToDate": "已是最新版本（v{version}）",
+  "@upToDate": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "updateCheckFailed": "無法檢查更新：{error}",
+  "@updateCheckFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "download": "下載",
+  "later": "稍後"
 }

@@ -540,4 +540,39 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get off => '關閉';
+
+  @override
+  String get checkUpdates => '檢查更新';
+
+  @override
+  String get autoCheckUpdates => '啟動時自動檢查更新';
+
+  @override
+  String get autoCheckUpdatesHint => '連線至 GitHub 查詢最新版本（不傳送任何資料）';
+
+  @override
+  String updateAvailable(String version) {
+    return '有新版本 v$version';
+  }
+
+  @override
+  String currentVersion(String version) {
+    return '目前版本 v$version';
+  }
+
+  @override
+  String upToDate(String version) {
+    return '已是最新版本（v$version）';
+  }
+
+  @override
+  String updateCheckFailed(String error) {
+    return '無法檢查更新：$error';
+  }
+
+  @override
+  String get download => '下載';
+
+  @override
+  String get later => '稍後';
 }

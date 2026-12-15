@@ -4,6 +4,7 @@ import 'package:package_info_plus/package_info_plus.dart';
 import '../app.dart';
 import '../services/crypto_service.dart';
 import '../l10n/l10n.dart';
+import '../widgets/update_prompt.dart';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
@@ -92,6 +93,18 @@ class SettingsScreen extends StatelessWidget {
           onTap: () => _changePassword(context),
         ),
         const Divider(),
+        SwitchListTile(
+          secondary: const Icon(Icons.update),
+          title: Text(l10n.autoCheckUpdates),
+          subtitle: Text(l10n.autoCheckUpdatesHint),
+          value: state.autoCheckUpdates,
+          onChanged: (v) => state.setSettings(autoUpdate: v),
+        ),
+        ListTile(
+          leading: const Icon(Icons.system_update_alt),
+          title: Text(l10n.checkUpdates),
+          onTap: () => checkForUpdates(context),
+        ),
         FutureBuilder<PackageInfo>(
           future: PackageInfo.fromPlatform(),
           builder: (context, snap) {

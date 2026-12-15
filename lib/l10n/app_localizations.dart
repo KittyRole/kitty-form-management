@@ -1093,6 +1093,60 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'關閉'**
   String get off;
+
+  /// No description provided for @checkUpdates.
+  ///
+  /// In zh, this message translates to:
+  /// **'檢查更新'**
+  String get checkUpdates;
+
+  /// No description provided for @autoCheckUpdates.
+  ///
+  /// In zh, this message translates to:
+  /// **'啟動時自動檢查更新'**
+  String get autoCheckUpdates;
+
+  /// No description provided for @autoCheckUpdatesHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'連線至 GitHub 查詢最新版本（不傳送任何資料）'**
+  String get autoCheckUpdatesHint;
+
+  /// No description provided for @updateAvailable.
+  ///
+  /// In zh, this message translates to:
+  /// **'有新版本 v{version}'**
+  String updateAvailable(String version);
+
+  /// No description provided for @currentVersion.
+  ///
+  /// In zh, this message translates to:
+  /// **'目前版本 v{version}'**
+  String currentVersion(String version);
+
+  /// No description provided for @upToDate.
+  ///
+  /// In zh, this message translates to:
+  /// **'已是最新版本（v{version}）'**
+  String upToDate(String version);
+
+  /// No description provided for @updateCheckFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'無法檢查更新：{error}'**
+  String updateCheckFailed(String error);
+
+  /// No description provided for @download.
+  ///
+  /// In zh, this message translates to:
+  /// **'下載'**
+  String get download;
+
+  /// No description provided for @later.
+  ///
+  /// In zh, this message translates to:
+  /// **'稍後'**
+  String get later;
 }
 
 class _AppLocalizationsDelegate

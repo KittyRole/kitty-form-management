@@ -47,6 +47,8 @@ void main() {
     expect(find.text(roc), findsOneWidget);
     // ID is hidden in the form by default.
     expect(find.text('ID'), findsNothing);
+    // ...but shown next to the title.
+    expect(find.byKey(const Key('recordIdChip')), findsOneWidget);
   });
 
   for (final size in [const Size(800, 700)]) {

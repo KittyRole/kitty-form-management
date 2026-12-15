@@ -18,6 +18,7 @@ class AppState extends ChangeNotifier {
   int autoLockMinutes = 10;
   bool rocDate = true;
   bool showIdInForm = false;
+  bool autoCheckUpdates = true;
 
   /// 'zh', 'en', or null to follow the system language.
   String? localeCode;
@@ -34,6 +35,7 @@ class AppState extends ChangeNotifier {
     autoLockMinutes = s['autoLockMinutes'] as int? ?? 10;
     rocDate = s['rocDate'] as bool? ?? true;
     showIdInForm = s['showIdInForm'] as bool? ?? false;
+    autoCheckUpdates = s['autoCheckUpdates'] as bool? ?? true;
     localeCode = s['locale'] as String?;
     themeMode =
         ThemeMode.values.asNameMap()[s['themeMode']] ?? ThemeMode.system;
@@ -73,6 +75,7 @@ class AppState extends ChangeNotifier {
     'autoLockMinutes': autoLockMinutes,
     'rocDate': rocDate,
     'showIdInForm': showIdInForm,
+    'autoCheckUpdates': autoCheckUpdates,
     'locale': localeCode,
     'layoutMigrated': true,
     'themeMode': themeMode.name,
@@ -81,12 +84,14 @@ class AppState extends ChangeNotifier {
   Future<void> setSettings({
     ThemeMode? theme,
     bool? showId,
+    bool? autoUpdate,
     bool? autoDetect,
     int? lockMinutes,
     bool? roc,
   }) async {
     if (roc != null) rocDate = roc;
     if (showId != null) showIdInForm = showId;
+    if (autoUpdate != null) autoCheckUpdates = autoUpdate;
     if (theme != null) themeMode = theme;
     if (autoDetect != null) autoDetectPii = autoDetect;
     if (lockMinutes != null) autoLockMinutes = lockMinutes;

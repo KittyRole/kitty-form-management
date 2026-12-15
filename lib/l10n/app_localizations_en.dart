@@ -551,4 +551,40 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get off => 'Off';
+
+  @override
+  String get checkUpdates => 'Check for updates';
+
+  @override
+  String get autoCheckUpdates => 'Check for updates at startup';
+
+  @override
+  String get autoCheckUpdatesHint =>
+      'Asks GitHub for the latest version (no data is sent)';
+
+  @override
+  String updateAvailable(String version) {
+    return 'Version $version is available';
+  }
+
+  @override
+  String currentVersion(String version) {
+    return 'Current version $version';
+  }
+
+  @override
+  String upToDate(String version) {
+    return 'You\'re up to date ($version)';
+  }
+
+  @override
+  String updateCheckFailed(String error) {
+    return 'Couldn\'t check for updates: $error';
+  }
+
+  @override
+  String get download => 'Download';
+
+  @override
+  String get later => 'Later';
 }

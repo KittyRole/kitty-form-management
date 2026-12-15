@@ -165,5 +165,14 @@
   "appDescription": "Local, encrypted form manager: custom templates, spreadsheet view, personal-data masking and encrypted import/export.",
   "version": "Version {version}",
   "templateExported": "Template exported (no records)",
-  "off": "Off"
+  "off": "Off",
+  "checkUpdates": "Check for updates",
+  "autoCheckUpdates": "Check for updates at startup",
+  "autoCheckUpdatesHint": "Asks GitHub for the latest version (no data is sent)",
+  "updateAvailable": "Version {version} is available",
+  "currentVersion": "Current version {version}",
+  "upToDate": "You're up to date ({version})",
+  "updateCheckFailed": "Couldn't check for updates: {error}",
+  "download": "Download",
+  "later": "Later"
 }

@@ -5,6 +5,7 @@ import '../models/form_template.dart';
 import '../services/roc_date.dart';
 import '../widgets/password_dialog.dart';
 import '../widgets/transfer.dart';
+import '../widgets/update_prompt.dart';
 import 'records_view_screen.dart';
 import 'settings_screen.dart';
 import 'template_editor_screen.dart';
@@ -20,6 +21,17 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   int _tab = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    // Quietly check for a newer release once per unlock.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && AppScope.of(context).autoCheckUpdates) {
+        checkForUpdates(context, silent: true);
+      }
+    });
+  }
 
   static List<(IconData, IconData, String)> get _dests => [
     (Icons.table_chart_outlined, Icons.table_chart, l10n.viewForms),

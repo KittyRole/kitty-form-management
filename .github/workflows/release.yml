@@ -80,20 +80,38 @@ jobs:
           & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "/DAppVersion=$ver" "/DSourceDir=$src" "/DOutputDir=$PWD\dist" packaging\windows\installer.iss
           Compress-Archive -Path "$src\*" -DestinationPath "dist\kitty-form-management-$ver-windows-x64-portable.zip"
       - name: Pack single portable .exe (DLLs + data embedded)
+        id: pack
+        continue-on-error: true # installer + zip are still released if this fails
         shell: pwsh
         run: |
-          choco install enigmavirtualbox -y --no-progress
+          # The Chocolatey package's checksum is stale (vendor replaced the
+          # file), so download from the vendor and verify a pinned SHA-256.
+          # If the vendor publishes a new build, update EVB_SHA256.
+          $EVB_SHA256 = 'AB743F5E3DD927A288E126BBB053D367F270592E89378C9A06B7F3B15FA1EE35'
+          Invoke-WebRequest 'https://enigmaprotector.com/assets/files/enigmavb.exe' -OutFile "$env:RUNNER_TEMP\enigmavb.exe"
+          $hash = (Get-FileHash "$env:RUNNER_TEMP\enigmavb.exe" -Algorithm SHA256).Hash
+          if ($hash -ne $EVB_SHA256) { throw "Enigma Virtual Box installer hash mismatch: $hash" }
+          Start-Process "$env:RUNNER_TEMP\enigmavb.exe" -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART','/SP-' -Wait
           $ver = "${{ steps.v.outputs.version }}"
           $out = "dist\kitty-form-management-$ver-windows-x64.exe"
           ./packaging/windows/pack_single_exe.ps1 -SourceDir build\windows\x64\runner\Release -Output $out
       - name: Smoke test single exe (must start and stay up)
+        if: steps.pack.outcome == 'success'
+        continue-on-error: true
         shell: pwsh
         run: |
           $exe = Get-ChildItem dist -Filter "*-windows-x64.exe" | Select-Object -First 1
           $p = Start-Process $exe.FullName -PassThru
           Start-Sleep -Seconds 10
-          if ($p.HasExited) { throw "single exe exited early (code $($p.ExitCode))" }
+          if ($p.HasExited) {
+            Remove-Item $exe.FullName # never release a broken single exe
+            throw "single exe exited early (code $($p.ExitCode))"
+          }
           Stop-Process -Id $p.Id -Force
+      - name: Warn if single exe is missing
+        if: steps.pack.outcome != 'success'
+        shell: bash
+        run: echo "::warning::Single-file exe was not built; installer and zip are still released."
       - uses: actions/upload-artifact@v7
         with: { name: windows, path: dist/* }
 

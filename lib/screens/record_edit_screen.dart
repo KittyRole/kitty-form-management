@@ -85,6 +85,15 @@ class _RecordEditScreenState extends State<RecordEditScreen> {
     }),
   );
 
+  /// The record's ID for the title bar, or null if the template has no ID
+  /// field. New records show a placeholder until saved.
+  String? _idText() {
+    final idf = widget.template.idField;
+    if (idf == null) return null;
+    final v = _rec.values[idf.key] as String?;
+    return (v == null || v.isEmpty) ? l10n.idAfterSave : v;
+  }
+
   @override
   Widget build(BuildContext context) {
     final roc = AppScope.of(context).rocDate;
@@ -108,7 +117,25 @@ class _RecordEditScreenState extends State<RecordEditScreen> {
       },
       child: Scaffold(
         appBar: AppBar(
-          title: Text(widget.record == null ? l10n.fillForm : l10n.editRecord),
+          title: Row(
+            children: [
+              Flexible(
+                child: Text(
+                  widget.record == null ? l10n.fillForm : l10n.editRecord,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+              if (_idText() case final id?) ...[
+                const SizedBox(width: 12),
+                Chip(
+                  key: const Key('recordIdChip'),
+                  avatar: const Icon(Icons.tag, size: 16),
+                  label: Text(id),
+                  visualDensity: VisualDensity.compact,
+                ),
+              ],
+            ],
+          ),
           actions: [
             if (widget.record != null)
               IconButton(

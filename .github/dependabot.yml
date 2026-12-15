@@ -5,6 +5,13 @@ updates:
     directory: /
     schedule: { interval: weekly, day: monday }
     open-pull-requests-limit: 10
+    ignore:
+      # Version is fixed by the Flutter SDK (flutter_localizations).
+      - dependency-name: intl
+      # 3.x needs a newer Dart SDK than the pinned Flutter 3.44.9.
+      # Remove these once Flutter is upgraded.
+      - dependency-name: data_table_2
+        versions: [">=3.0.0"]
     groups:
       pub-minor-patch:
         update-types: [minor, patch]
