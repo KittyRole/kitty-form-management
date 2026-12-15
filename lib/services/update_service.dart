@@ -17,6 +17,9 @@ class UpdateService {
   /// repository) for the check to work.
   static const repo = 'KittyRole/kitty-form-management';
 
+  /// The Android app has no network permission, so it never checks.
+  static bool get supported => !Platform.isAndroid;
+
   /// Returns the newer release, or null when up to date.
   /// Throws [UpdateCheckException] when the check cannot be completed.
   static Future<UpdateInfo?> check(String currentVersion) async {

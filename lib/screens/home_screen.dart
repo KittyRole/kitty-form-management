@@ -5,6 +5,7 @@ import '../models/form_template.dart';
 import '../services/roc_date.dart';
 import '../widgets/password_dialog.dart';
 import '../widgets/transfer.dart';
+import '../services/update_service.dart';
 import '../widgets/update_prompt.dart';
 import 'records_view_screen.dart';
 import 'settings_screen.dart';
@@ -27,7 +28,9 @@ class _HomeScreenState extends State<HomeScreen> {
     super.initState();
     // Quietly check for a newer release once per unlock.
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted && AppScope.of(context).autoCheckUpdates) {
+      if (mounted &&
+          UpdateService.supported &&
+          AppScope.of(context).autoCheckUpdates) {
         checkForUpdates(context, silent: true);
       }
     });
