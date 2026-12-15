@@ -81,6 +81,12 @@ class _UnlockScreenState extends State<UnlockScreen> {
                   TextField(
                     controller: _pw,
                     obscureText: true,
+                    keyboardType: TextInputType.visiblePassword,
+                    autocorrect: false,
+                    enableSuggestions: false,
+                    enableIMEPersonalizedLearning: false,
+                    smartDashesType: SmartDashesType.disabled,
+                    smartQuotesType: SmartQuotesType.disabled,
                     autofocus: true,
                     decoration: InputDecoration(
                       labelText: l10n.masterPassword,
@@ -93,6 +99,12 @@ class _UnlockScreenState extends State<UnlockScreen> {
                     TextField(
                       controller: _pw2,
                       obscureText: true,
+                      keyboardType: TextInputType.visiblePassword,
+                      autocorrect: false,
+                      enableSuggestions: false,
+                      enableIMEPersonalizedLearning: false,
+                      smartDashesType: SmartDashesType.disabled,
+                      smartQuotesType: SmartQuotesType.disabled,
                       decoration: InputDecoration(
                         labelText: l10n.repeatMasterPassword,
                         border: OutlineInputBorder(),
